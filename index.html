@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video editor portfolio</title>
+<meta name="claude:search" content="Portfolio website for a long-form YouTube video editor in cream, mustard, red and brown with clean bold sans-serif type. It features a client channel built from scratch with its most-watched videos, a filterable grid of talking-head and travel vlog work linking to YouTube, a raw-versus-final video comparison, tools and an email contact. Similar to an editor reel or freelancer portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5efe3;--bg2:#ece2cc;--ink:#2b1d15;--red:#b3261e;--red2:#8f1d16;--brown:#6b4429;--gold:#e2a62b;--soft:#e4d5b8;--mute:#6f5a4b;--card:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{margin:0;font-weight:400}
+.hand{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.bold{font-family:"Inter Tight",sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+.star{color:var(--red);font-size:40px;line-height:1;color:var(--gold)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:14px}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none}
+nav a:hover{color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 22px;min-height:44px;text-decoration:none;font-weight:600;font-size:14px}
+.pill.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+
+/* hero */
+.hero{position:relative;padding:10px 0 60px}
+.hero .meta{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--brown);font-weight:500;flex-wrap:wrap}
+.hero h1{font-size:clamp(64px,15vw,200px);color:var(--red);text-align:center;margin:8px 0 -0.2em;position:relative;z-index:0;letter-spacing:-.02em}
+.reel{position:relative;z-index:1;max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(80,10,5,.55);background:var(--brown)}
+.reel video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.rbig{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.rbig span{border-left:20px solid var(--red);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.rbig[hidden]{display:none}
+.rsnd{position:absolute;right:14px;bottom:14px;border:0;border-radius:99px;background:rgba(43,29,21,.8);color:#fff;font-weight:600;font-size:13px;padding:0 16px;min-height:40px}
+.hero .s1{position:absolute;top:110px;right:6%}
+.hero .s2{position:absolute;top:300px;left:3%}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:26px;flex-wrap:wrap}
+.hero .row p{max-width:430px;margin:0;color:var(--mute)}
+
+/* placeholder video frames */
+.vid{position:relative;overflow:hidden;background:#222;color:#fff}
+.vid .grain{position:absolute;inset:0;background:var(--g);filter:grayscale(var(--bw,0))}
+.vid .grain::after{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 9px);animation:pan 9s linear infinite}
+@keyframes pan{to{transform:translateX(18%)}}
+.vid .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .2s}
+.vid .play::before{content:"";border-left:18px solid var(--red);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vid:hover .play{transform:scale(1.1)}
+.vid .tag{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.vid .dur{position:absolute;right:10px;top:10px;font-size:12px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:99px}
+
+/* red band: client */
+.band{background:var(--red);color:#fff;padding:80px 0;position:relative;overflow:hidden}
+.band .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;position:relative;margin-bottom:44px}
+.band h2{font-size:clamp(44px,7vw,92px)}
+.band p{margin:0;opacity:.9;max-width:480px}
+.band .ghostword{position:absolute;right:-20px;top:20px;font-family:"Inter Tight";font-weight:800;letter-spacing:-.05em;font-size:clamp(140px,22vw,320px);color:rgba(255,255,255,.06);pointer-events:none;line-height:1}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-family:"Inter Tight";font-weight:800;font-size:36px;line-height:1}
+.stats span{font-size:13px;opacity:.85}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.ctrl{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:20px}
+
+
+.yt{display:block;text-decoration:none;color:inherit}
+.yt .thumb{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft)}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.yt:hover img{transform:scale(1.04)}
+.yt .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.yt:hover .play,.yt:focus-visible .play{opacity:.95}
+.yt .play::before{content:"";border-left:16px solid var(--red);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.yt .dur{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:600;background:rgba(43,29,21,.85);color:#fff;padding:2px 8px;border-radius:6px}
+.yt h3{font-size:15px;font-weight:600;line-height:1.35;margin-top:10px}
+.yt small{font-size:13px;opacity:.8}
+.strip>.yt{flex:0 0 clamp(260px,30vw,360px);scroll-snap-align:start}
+.strip>.yt .thumb{box-shadow:0 18px 30px -18px rgba(40,5,0,.6)}
+.chan{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:rgba(255,255,255,.14);padding:6px 14px 6px 8px;border-radius:99px;margin-bottom:18px}
+.chan i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.ver{display:inline-grid;place-items:center;width:.42em;height:.42em;border-radius:50%;background:#fff;color:var(--red);font-size:.55em;vertical-align:.32em;margin-left:.15em}
+.ver svg{width:60%;height:60%}
+.band .more{color:#fff;font-weight:600}
+/* work grid */
+.work{padding:90px 0}
+.work .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.work h2{font-size:clamp(44px,7vw,88px);color:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:2px solid var(--brown);background:transparent;color:var(--ink);border-radius:99px;padding:8px 18px;min-height:44px;font-size:14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px;grid-auto-flow:dense}
+.item{background:transparent;border:0;padding:0;text-align:left;color:inherit}
+.item .vid{border-radius:8px;aspect-ratio:16/9}
+.item h3{font-size:16px;font-weight:600;margin-top:10px}
+.item small{color:var(--mute);font-size:13px}
+
+/* before after */
+.ba{background:var(--gold);color:var(--ink);padding:90px 0}
+.ba .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.ba h2{font-size:clamp(44px,7vw,88px);color:var(--red2)}
+.ba p{color:var(--ink);opacity:.85;margin:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pair figure{margin:0}
+.pair video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--brown);box-shadow:0 20px 36px -22px rgba(60,20,0,.6)}
+.pair figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.pair figcaption span{font-weight:400;opacity:.8}
+.vctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.vctl button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:8px 20px;min-height:44px;font-weight:600;font-size:14px}
+.vctl button.on{background:var(--ink);color:var(--gold)}
+
+/* tools */
+.tools{padding:80px 0;background:var(--bg2);max-width:none}
+.tools .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+.tools h2{font-size:clamp(40px,6vw,72px);color:var(--brown)}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--soft)}
+.step b{font-family:"Inter Tight";font-weight:700;color:var(--red)}
+.step p{margin:0;color:var(--mute)}
+.kit{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.kit span{background:var(--brown);color:var(--bg);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500}
+
+/* contact */
+.contact{background:var(--red);color:#fff;padding:90px 0 40px;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(48px,10vw,140px)}
+.contact .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end;margin-top:24px}
+.contact .pill{background:#fff;color:var(--red)}
+.contact .pill.ghost{background:transparent;color:#fff}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:70px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;opacity:.9}
+.note{font-size:13px;opacity:.75;margin-top:14px}
+
+
+@media(max-width:820px){
+ .band .head,.ba .top,.pair,.tools .cols{grid-template-columns:minmax(0,1fr)}
+ nav .links{display:none}
+ .hero .s1,.hero .s2{display:none}
+ .step{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+ <nav>
+  <a href="#top" class="bold" style="font-size:18px">LINH LE<span style="color:var(--red)">*</span></a>
+  <div class="links"><a href="#chris">Blueprint Financial</a><a href="#work">Work</a><a href="#grade">Raw to final</a><a href="#process">Process</a></div>
+  <a class="pill" href="#contact">Contact →</a>
+ </nav>
+</header>
+
+<section class="hero wrap" id="top">
+ <div class="meta"><span>YouTube Video Editor · Talking head · Vlog</span><span>Available for remote work worldwide</span></div>
+ <h1 class="hand">Showreel</h1>
+ <span class="star s1">✱</span><span class="star s2" style="color:var(--red)">✱</span>
+ <div class="reel" id="reel">
+  <video id="rv" src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline autoplay preload="auto"></video>
+  <button class="rbig" id="rplay" type="button" aria-label="Play showreel"><span></span></button>
+  <button class="rsnd" id="rsnd" type="button">Sound on</button>
+ </div>
+ <div class="row">
+  <p>Long-form YouTube editing: clear storytelling, steady pacing, and edits that keep viewers watching to the last minute. From raw footage to final upload.</p>
+  <a class="pill ghost" href="#work">View all work ↓</a>
+ </div>
+</section>
+
+<section class="band" id="chris">
+ <span class="ghostword">Chris</span>
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <span class="chan"><i>B</i>Client: Chris · Built from scratch</span>
+    <h2 class="hand">Blueprint Financial<span class="ver" title="Verified channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></h2>
+    <div class="stats"><div><b>62.9K</b><span>subscribers</span></div><div><b>9.6M+</b><span>long-form views</span></div><div><b>234</b><span>long-form videos</span></div></div>
+   </div>
+   <div>
+    <p>I built Chris's personal finance channel from the very first upload to a verified channel: talking-head explainers on Canadian tax, retirement and moving abroad. These are its most-watched videos.</p>
+    <p style="margin-top:14px"><a class="more" href="https://www.youtube.com/@Blueprint.Financial/videos" target="_blank" rel="noopener">Visit the channel ↗</a></p>
+   </div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="ctrl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  <p class="note">Channel figures from YouTube, December 2026.</p>
+ </div>
+</section>
+
+<section class="work wrap" id="work">
+ <div class="top">
+  <h2 class="hand">Selected work</h2>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="ba" id="grade">
+ <div class="wrap">
+  <div class="top">
+   <h2 class="hand">Raw to final</h2>
+   <p>The same 20 seconds, before and after the edit: one talking-head take turned into an animated explainer with data visuals and kinetic text, cut to the voice.</p>
+  </div>
+  <div class="pair">
+   <figure><video id="vraw" src="media/raw.mp4" poster="media/raw.jpg" muted loop playsinline preload="metadata"></video><figcaption>Raw footage <span>Camera original</span></figcaption></figure>
+   <figure><video id="vfin" src="media/final.mp4" poster="media/final.jpg" muted loop playsinline preload="metadata"></video><figcaption>Final edit <span>Motion graphics · text</span></figcaption></figure>
+  </div>
+  <div class="vctl"><button id="vplay" type="button">Play both</button><button id="vsound" type="button">Sound off</button></div>
+ </div>
+</section>
+
+<section class="tools" id="process">
+ <div class="wrap cols">
+  <div>
+   <h2 class="hand">How I edit</h2>
+   <div class="kit"><span>DaVinci Resolve</span><span>ChatGPT</span><span>Claude</span><span>ElevenLabs</span></div>
+  </div>
+  <div class="steps">
+   <div class="step"><b>Brief</b><p>Channel goals, audience and style references.</p></div>
+   <div class="step"><b>Rough cut</b><p>Structure the story, tighten the talking points, build the hook.</p></div>
+   <div class="step"><b>Polish</b><p>B-roll, text graphics, sound design, voice and color.</p></div>
+   <div class="step"><b>Deliver</b><p>Export for YouTube in 16:9, with revision rounds.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2 class="hand">Let's work together</h2>
+  <div class="row">
+   <p style="max-width:440px;margin:0">Have footage that needs editing? Send me a brief and I will reply within 24 hours.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="pill" href="mailto:linhle289@gmail.com">linhle289@gmail.com</a><button class="pill ghost" id="copy" type="button">Copy email</button></div>
+  </div>
+    <footer><span>© 2026 Linh Le</span><span>Video Editor Portfolio</span></footer>
+ </div>
+</section>
+
+
+<script>
+{
+const D={"top": [["dCY7Rm2qwKQ", "Retiring Outside Canada: Will You Lose Your CPP, OAS & GIS?", "826K", "10:33", "Blueprint Financial"], ["hfJyRFdyqzg", "How the CRA Knows if You Left Canada", "559K", "8:25", "Blueprint Financial"], ["MvoPfHvOwtI", "Average CPP Benefits at 60, 65, and 70: How Much Will You Get?", "348K", "11:24", "Blueprint Financial"], ["Qr2LFVxVWBE", "The CRA is Watching TFSA Holders: Avoid These 3 Red Flags!", "342K", "9:28", "Blueprint Financial"], ["d5iQBCUcx3s", "The RRSP Trap: Why Many Canadians Regret Saving in RRSPs", "330K", "9:14", "Blueprint Financial"], ["bSC8366sejk", "Best Countries for Canadians to Move to", "282K", "15:15", "Blueprint Financial"], ["DnlDlMl9Al4", "7 CRA Red Flags That Trigger an Audit in 2026", "246K", "11:30", "Blueprint Financial"], ["CFUM9mQzXAQ", "What Net Worth Puts You in the Upper, Middle, & Lower Class in Canada?", "236K", "14:54", "Blueprint Financial"]], "work": [["Jg0TPdhpIYY", "Do This BEFORE Dec 31 to Pay Less Tax in Canada (2026)", "72K", "12:23", "Talking head"], ["TGl_qdpKvFc", "Small Business Grants in Canada: What Will the Government Pay For?", "30K", "12:25", "Talking head"], ["RKloIOCvtdI", "How Canadians Can Open an Offshore Bank Account (Legally, Without a Fortune)", "55K", "11:32", "Talking head"], ["d8aBkmnPKeQ", "Đến NEW ORLEANS ăn thịt cá sấu, uống Cafe Du Monde, và nghe nhạc Jazz 🎷", "8.8K", "13:33", "Vlog / Travel"], ["qpnPKTLugbo", "[Klook] One day tour to Mt.Rainier from Seattle | MOUNT RANIER PARK 4K", "6.1K", "16:11", "Vlog / Travel"], ["J8HGKgaOOWk", "Snow, Lights & Christmas Magic in Leavenworth – A Bavarian Town Near Seattle", "5.7K", "23:34", "Vlog / Travel"], ["MQLPTEeA4mw", "Daytrip to America’s Gayest Town! Eureka Springs, Arkansas [4K]", "3.1K", "10:40", "Vlog / Travel"], ["RYumqn-RvP8", "Say goodbye to Miami—Destin, Florida is the real summer hotspot!", "2.7K", "41:54", "Vlog / Travel"], ["xzMVcOYulWE", "Mùa xuân sa mạc 🌵 | Carlsbad - Albuquerque 🏜️", "1.6K", "23:14", "Vlog / Travel"], ["2UwjLGKgtcc", "Cắm Trại Giữa Death Valley – Đáng Sợ Hay Đáng Nhớ?", "947", "35:04", "Vlog / Travel"], ["e6g4SARtN80", "Telluride, Colorado – Where Summer Feels Like a Dream", "907", "32:14", "Vlog / Travel"]]};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const card=(v,views)=>`<a class="yt" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><div class="thumb"><img src="thumbs/${v[0]}.webp" alt="" loading="lazy"><span class="play"></span><span class="dur">${v[3]}</span></div><h3>${esc(v[1])}</h3><small>${views?v[2]+' views':v[4]}</small></a>`;
+
+const strip=document.getElementById('strip');
+strip.innerHTML=D.top.map(v=>card(v,1)).join('');
+const step=()=>strip.firstElementChild.getBoundingClientRect().width+18;
+document.getElementById('prev').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>strip.scrollBy({left:step(),behavior:'smooth'});
+
+const cats=["All","Talking head","Vlog / Travel"];
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+let cur="All";
+const render=()=>{
+ chips.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-k="${c}">${c}</button>`).join('');
+ grid.innerHTML=D.work.filter(v=>cur==="All"||v[4]===cur).map(v=>card(v,v[4]==="Talking head")).join('');
+};
+render();
+chips.onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;render()}};
+
+const rv=document.getElementById('rv'),rp=document.getElementById('rplay'),rs=document.getElementById('rsnd');
+const rstate=()=>rp.hidden=!rv.paused;
+rv.addEventListener('play',rstate);rv.addEventListener('pause',rstate);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){rv.removeAttribute('autoplay');rv.pause()}
+rp.onclick=()=>rv.play().catch(()=>{});
+rv.onclick=()=>rv.paused?rv.play().catch(()=>{}):rv.pause();
+rs.onclick=()=>{rv.muted=!rv.muted;rs.textContent=rv.muted?'Sound on':'Mute';if(rv.paused)rv.play().catch(()=>{})};
+rstate();
+const cp=document.getElementById('copy');cp.onclick=async()=>{try{await navigator.clipboard.writeText('linhle289@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='linhle289@gmail.com'}};
+const vr=document.getElementById('vraw'),vf=document.getElementById('vfin'),vp=document.getElementById('vplay'),vs=document.getElementById('vsound');
+let want=false;
+const sync=()=>{if(Math.abs(vr.currentTime-vf.currentTime)>.15)vr.currentTime=vf.currentTime};
+const go=async on=>{want=on;vp.textContent=on?'Pause':'Play both';vp.classList.toggle('on',on);if(on){sync();try{await Promise.all([vf.play(),vr.play()])}catch(e){}}else{vf.pause();vr.pause()}};
+vp.onclick=()=>go(vf.paused);
+vs.onclick=()=>{vf.muted=!vf.muted;vs.textContent=vf.muted?'Sound off':'Sound on';vs.classList.toggle('on',!vf.muted);if(!vf.muted&&vf.paused)go(true)};
+vf.addEventListener('seeked',sync);vf.addEventListener('timeupdate',()=>{if(vf.currentTime<.3)sync()});
+[vr,vf].forEach(v=>v.onclick=()=>go(vf.paused));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis&&!want)go(true);else if(!vis&&want){vf.pause();vr.pause();want=false;vp.textContent='Play both';vp.classList.remove('on')}},{threshold:.4});io.observe(vf)}
+}
+</script>
+</body>
+</html>
